@@ -72,7 +72,7 @@ The `wz-armoury` plugin holds personal skills. Keep employer-specific details ou
 
 | Skill | What it does |
 |---|---|
-| [`user-journey-impact`](plugins/wz-armoury/skills/user-journey-impact) | Lists the user journeys a planned or coded change affects, and writes them into the PR description |
+| [`user-journey-impact`](plugins/wz-armoury/skills/user-journey-impact) | Lists the user journeys a planned or coded change affects and writes them into the PR description. Also explains what open PR review comments mean for users, ranked by impact |
 
 Install in Claude Code (CLI or Desktop app):
 
