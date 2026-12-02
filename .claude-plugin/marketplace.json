@@ -1,0 +1,16 @@
+{
+  "name": "agent-armoury",
+  "owner": {
+    "name": "wz185"
+  },
+  "metadata": {
+    "description": "Personal Claude Code plugins from wz185/agent-rules."
+  },
+  "plugins": [
+    {
+      "name": "wz-armoury",
+      "source": "./plugins/wz-armoury",
+      "description": "Personal skills for my way of working with coding agents."
+    }
+  ]
+}
