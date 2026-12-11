@@ -1,0 +1,16 @@
+{
+  "name": "agent-armoury",
+  "owner": {
+    "name": "wz185"
+  },
+  "metadata": {
+    "description": "Personal Claude Code plugins from wz185/agent-rules."
+  },
+  "plugins": [
+    {
+      "name": "sdlc",
+      "source": "./plugins/sdlc",
+      "description": "Skills for each stage of the software development lifecycle."
+    }
+  ]
+}

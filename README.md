@@ -19,6 +19,8 @@
 | `CLAUDE.md` | **Generated.** Local profile: imports `core/`, `interactive/` and `dev/` |
 | `CLAUDE.inline.md` | **Generated.** Cloud profile: `core/` + `interactive/`, rule text inlined |
 | `CLAUDE.dev.md` | **Generated.** Cloud dev environment profile: all four folders, rule text inlined |
+| `.claude-plugin/marketplace.json` | Plugin marketplace `agent-armoury`. Lists the `sdlc` plugin |
+| `plugins/sdlc/` | Personal skills plugin. See **Skills** below |
 
 To add or change a rule:
 
@@ -63,3 +65,28 @@ For a follow-up run on an open PR, give the PR link:
 Only a first message that starts with `UNATTENDED RUN` turns on unattended mode. Sessions you start yourself in the same environment use the normal approval gates.
 
 **Claude Desktop app (chat, not Claude Code)** — doesn't read local files. Paste the contents of `CLAUDE.inline.md` (or a single file from `core/` or `interactive/`) into Settings → Profile → custom instructions, or into a Project's custom instructions.
+
+## Skills
+
+The `sdlc` plugin holds personal skills. Keep employer-specific details out of them, because this repo is public. Examples: internal service names, URLs and ticket keys.
+
+| Skill | What it does |
+|---|---|
+| [`user-journey-impact`](plugins/sdlc/skills/user-journey-impact) | Lists the user journeys a planned or coded change affects and writes them into the PR description. Also explains what open PR review comments mean for users, ranked by impact |
+
+Install in Claude Code (CLI or Desktop app):
+
+    /plugin marketplace add wz185/agent-rules
+    /plugin install sdlc@agent-armoury
+    /reload-plugins
+
+Call a skill as `/sdlc:<skill>`, for example `/sdlc:user-journey-impact`.
+
+To add a skill:
+
+- Create `plugins/sdlc/skills/<skill-name>/SKILL.md`. The `name` field must match the folder name.
+- Add a row to the table above.
+- Bump `version` in `plugins/sdlc/.claude-plugin/plugin.json`. Installed copies update only when the version changes.
+- After merge, on each machine run `claude plugin marketplace update agent-armoury`, then `claude plugin update sdlc@agent-armoury`, then restart Claude Code. An update needs a full restart; `/reload-plugins` is enough only after a first install.
+
+To test before you push, add the marketplace from disk instead: `/plugin marketplace add ~/Development/agent-rules`. Both sources use the name `agent-armoury`, so first remove the GitHub marketplace with `/plugin marketplace remove agent-armoury`.
