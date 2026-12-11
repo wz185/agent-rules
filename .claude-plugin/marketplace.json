@@ -8,9 +8,9 @@
   },
   "plugins": [
     {
-      "name": "wz-armoury",
-      "source": "./plugins/wz-armoury",
-      "description": "Personal skills for my way of working with coding agents."
+      "name": "sdlc",
+      "source": "./plugins/sdlc",
+      "description": "Skills for each stage of the software development lifecycle."
     }
   ]
 }
